@@ -1,0 +1,24 @@
+[Unit]
+Description=OLX GeckoAPI collector
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=olx-monitor
+Group=olx-monitor
+WorkingDirectory=/opt/olx-monitor
+Environment=NODE_ENV=production
+Environment=PGDATABASE=postgres
+EnvironmentFile=/opt/olx-monitor/.env
+ExecStart=/usr/bin/node /opt/olx-monitor/src/run.mjs
+TimeoutStartSec=180
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/olx-monitor
+
+[Install]
+WantedBy=multi-user.target
